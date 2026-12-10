@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>肆、具情緒與行為問題幼兒所需之行為功能介入方案及行政支援</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    /* 公文表格樣式 */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid #1e293b;
+      background-color: #ffffff;
+    }
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #334155;
+      padding: 10px 12px;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .doc-label {
+      background-color: #f8fafc;
+      font-weight: 600;
+      text-align: center;
+      vertical-align: middle !important;
+      color: #0f172a;
+    }
+
+    /* 核取方塊樣式優化 */
+    .checkbox-item {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+      user-select: none;
+    }
+    .checkbox-item:hover {
+      background-color: #eff6ff;
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 4px;
+      accent-color: #2563eb;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checkbox-item input[type="checkbox"]:checked + span {
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    /* 可編輯區塊與自動高度調整 */
+    .auto-textarea {
+      width: 100%;
+      min-height: 84px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #fefce8;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #0f172a;
+      resize: vertical;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .auto-textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .inline-input {
+      border-bottom: 1px solid #64748b;
+      padding: 2px 6px;
+      background: transparent;
+      color: #0f172a;
+    }
+    .inline-input:focus {
+      outline: none;
+      border-bottom: 2px solid #2563eb;
+      background-color: #eff6ff;
+    }
+
+    /* 提示訊息 Toast 與 Modal */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    /* 列印專用 A4 公文排版 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .paper-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .doc-table {
+        border: 2px solid #000000 !important;
+      }
+      .doc-table th,
+      .doc-table td {
+        border: 1px solid #000000 !important;
+        padding: 6px 8px !important;
+        font-size: 11pt !important;
+      }
+      .doc-label {
+        background-color: #f3f4f6 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .auto-textarea {
+        border: none !important;
+        background-color: transparent !important;
+        padding: 0 !important;
+        resize: none !important;
+        min-height: auto !important;
+        overflow: visible !important;
+      }
+      .checkbox-item input[type="checkbox"]:checked + span {
+        color: #000000 !important;
+        font-weight: 700 !important;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- 頂部操作工具列（列印時自動隱藏） -->
+  <header class="no-print sticky top-0 z-40 bg-slate-900 text-white shadow-md border-b border-slate-700">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-lg shadow">
+          特
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-wide">行為功能介入方案及行政支援｜互動填表系統</h1>
+          <p class="text-xs text-slate-300">勾選策略方框即自動帶出具體作法範本，支援自由編輯與 A4 公文列印</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="loadSampleCase()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
+          <span>📋</span> 載入填寫範例
+        </button>
+        <button type="button" onclick="copyAllContent()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
+          <span>📄</span> 一鍵複製全文
+        </button>
+        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
+          <span>🖨️</span> 列印 / 匯出 PDF
+        </button>
+        <button type="button" onclick="openResetModal()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-rose-600 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+          <span>🗑️</span> 清空重填
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 操作說明提示條（列印時隱藏） -->
+  <div class="no-print max-w-5xl mx-auto px-4 mt-4">
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-blue-900">
+      <div class="flex items-start sm:items-center gap-2">
+        <span class="text-lg">💡</span>
+        <span><strong>使用提示：</strong>勾選任一策略方框，下方「具體描述作法」欄會立即自動帶入該項目的實務作法（淡黃色區塊皆可直接修改細節）。</span>
+      </div>
+      <span id="save-status" class="text-xs text-blue-700 font-medium shrink-0">✓ 自動暫存於瀏覽器中</span>
+    </div>
+  </div>
+
+  <!-- A4 公文表單主體 -->
+  <main class="paper-container max-w-5xl mx-auto my-4 sm:my-6 bg-white shadow-xl rounded-xl border border-slate-200 p-5 sm:p-10">
+    
+    <!-- 表單大標題 -->
+    <div class="text-center mb-5">
+      <h2 class="text-xl sm:text-2xl font-bold tracking-wider text-slate-900 leading-snug">
+        肆、具情緒與行為問題幼兒所需之行為功能介入方案及<br class="hidden sm:inline" />行政支援
+      </h2>
+    </div>
+
+    <!-- 頂部狀態勾選 -->
+    <div class="mb-6 space-y-1.5 text-sm sm:text-base bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+      <div>
+        <label class="checkbox-item">
+          <input type="checkbox" id="status-none" onchange="handleTopStatusChange('none')" />
+          <span>幼兒無情緒及行為問題（勾選本項目者，以下表格免填）</span>
+        </label>
+      </div>
+      <div>
+        <label class="checkbox-item">
+          <input type="checkbox" id="status-emotion" onchange="handleTopStatusChange('emotion')" />
+          <span>幼兒有情緒問題（請填寫以下表格）</span>
+        </label>
+      </div>
+      <div>
+        <label class="checkbox-item">
+          <input type="checkbox" id="status-behavior" onchange="handleTopStatusChange('behavior')" />
+          <span>幼兒有行為問題（請填寫以下表格）</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 表格外層（勾選無情緒及行為問題時可鎖定遮罩） -->
+    <div id="form-body-wrapper" class="relative transition-opacity duration-200">
+      
+      <!-- 鎖定提示遮罩 -->
+      <div id="locked-overlay" class="hidden no-print absolute inset-0 z-20 bg-slate-100/80 backdrop-blur-[1px] rounded-lg flex items-center justify-center p-6">
+        <div class="bg-white border-2 border-slate-400 rounded-xl p-6 max-w-md text-center shadow-lg">
+          <p class="text-lg font-bold text-slate-800 mb-2">已勾選「幼兒無情緒及行為問題」</p>
+          <p class="text-sm text-slate-600 mb-4">依據表單規定，勾選本項目者以下表格免填。若需填寫請取消勾選上方第一項。</p>
+          <button type="button" onclick="unlockForm()" class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition">
+            取消免填並開啟表格
+          </button>
+        </div>
+      </div>
+
+      <!-- 第一大題 -->
+      <section class="mb-7">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-2">
+          一、幼兒情緒及行為問題描述
+        </h3>
+        <table class="doc-table text-sm sm:text-base">
+          <tbody>
+            <tr>
+              <th class="doc-label w-28 sm:w-36">情緒/行為<br />特徵描述</th>
+              <td colspan="3">
+                <p class="text-xs sm:text-sm text-slate-600 mb-2">
+                  （說明：行為類別-在何種情境下(A)，出現標的行為，標的行為的型態次數或頻率、強度、持續時間(B)，對於行為問題的處理情形(C)以及個案的反應(R)。）
+                </p>
+                <textarea id="sec1-desc" class="auto-textarea" rows="4" oninput="autoResize(this); saveFormState()" placeholder="請具體描述：&#10;• 行為類別：&#10;• 前事情境 (A)：&#10;• 標的行為型態/頻率/強度/持續時間 (B)：&#10;• 教師處理情形 (C) 與個案反應 (R)："></textarea>
+              </td>
+            </tr>
+            <tr>
+              <th class="doc-label">持續時間</th>
+              <td colspan="3">
+                <div class="flex flex-wrap gap-x-4 gap-y-1">
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="duration" value="未滿一個月" onchange="saveFormState()" />
+                    <span>未滿一個月</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="duration" value="一至三個月" onchange="saveFormState()" />
+                    <span>一至三個月</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="duration" value="三至六個月" onchange="saveFormState()" />
+                    <span>三至六個月</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="duration" value="六個月以上" onchange="saveFormState()" />
+                    <span>六個月以上</span>
+                  </label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th class="doc-label" rowspan="2">過去介入情形</th>
+              <th class="doc-label w-24 sm:w-28">介入過程<br />描述</th>
+              <td colspan="2">
+                <textarea id="sec1-past-desc" class="auto-textarea" rows="2" oninput="autoResize(this); saveFormState()" placeholder="請簡述過去曾嘗試的輔導方式、家長溝通或專業介入歷程與成效..."></textarea>
+              </td>
+            </tr>
+            <tr>
+              <th class="doc-label">執行者</th>
+              <td class="w-1/3">
+                <input type="text" id="sec1-executor" class="inline-input w-full" oninput="saveFormState()" placeholder="如：班級導師、家長" />
+              </td>
+              <td>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-semibold text-slate-800 mr-1">介入持續時間：</span>
+                  <input type="text" id="sec1-start-y" class="inline-input w-12 text-center" oninput="saveFormState()" placeholder="115" />年
+                  <input type="text" id="sec1-start-m" class="inline-input w-10 text-center" oninput="saveFormState()" placeholder="02" />月 至
+                  <input type="text" id="sec1-end-y" class="inline-input w-12 text-center" oninput="saveFormState()" placeholder="115" />年
+                  <input type="text" id="sec1-end-m" class="inline-input w-10 text-center" oninput="saveFormState()" placeholder="06" />月
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 第二大題 -->
+      <section>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+            二、行為介入評估、策略及行政支援<span class="text-xs sm:text-sm font-normal text-slate-600 ml-1">（撰寫時可參考附件一、二、三之內容）</span>
+          </h3>
+        </div>
+
+        <table class="doc-table text-sm sm:text-base">
+          <tbody>
+            <!-- 介入目標 -->
+            <tr>
+              <th class="doc-label w-28 sm:w-36" colspan="2">介入目標<br />（表現水準）</th>
+              <td colspan="2" class="space-y-2">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5">
+                  <label for="goal-target" class="font-semibold text-slate-800 shrink-0">標的行為：</label>
+                  <input type="text" id="goal-target" class="inline-input flex-1" oninput="saveFormState()" placeholder="如：活動轉換時大聲尖叫並推倒椅子（從每日 4 次降至 1 次以下）" />
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5">
+                  <label for="goal-alt" class="font-semibold text-slate-800 shrink-0">替代行為（相關行為或期待行為）：</label>
+                  <input type="text" id="goal-alt" class="inline-input flex-1" oninput="saveFormState()" placeholder="如：聽見預告鐘聲後，能舉手表達『我還需要 1 分鐘』或依視覺提示排隊（達 80% 成功率）" />
+                </div>
+              </td>
+            </tr>
+
+            <!-- 幼兒情緒/行為功能判斷 -->
+            <tr>
+              <th class="doc-label" colspan="2">幼兒情緒/行<br />為功能判斷</th>
+              <td colspan="2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="function" value="獲得注意/事物/活動" onchange="saveFormState()" />
+                    <span>獲得注意/事物/活動</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="function" value="獲得自我刺激" onchange="saveFormState()" />
+                    <span>獲得自我刺激</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="function" value="逃避要求" onchange="saveFormState()" />
+                    <span>逃避要求</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="function" value="逃避注意/事物/活動" onchange="saveFormState()" />
+                    <span>逃避注意/事物/活動</span>
+                  </label>
+                  <label class="checkbox-item">
+                    <input type="checkbox" name="function" value="逃避內在不舒服的情緒" onchange="saveFormState()" />
+                    <span>逃避內在不舒服的情緒</span>
+                  </label>
+                  <div class="flex items-center gap-1">
+                    <label class="checkbox-item shrink-0">
+                      <input type="checkbox" name="function" value="其他" onchange="saveFormState()" />
+                      <span>其他：</span>
+                    </label>
+                    <input type="text" id="function-other" class="inline-input w-full text-sm" oninput="saveFormState()" />
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 策略區塊 1：生態環境改善策略 -->
+            <tr>
+              <th class="doc-label w-16 sm:w-20" rowspan="13">幼兒園進行<br />介入之方法<br />或策略</th>
+              <th class="doc-label w-24 sm:w-28" rowspan="2">生態環境<br />改善策略</th>
+              <td colspan="2" id="options-eco">
+                <!-- 由 JS 動態渲染選項以確保精準對應作法庫 -->
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs sm:text-sm font-medium text-slate-600">（請依據勾選項目具體描述作法）</span>
+                  <button type="button" onclick="syncAllCheckedInCategory('eco')" class="no-print text-xs text-blue-600 hover:underline">↻ 重新帶入已勾選範本</button>
+                </div>
+                <textarea id="text-eco" class="auto-textarea" rows="3" oninput="autoResize(this); saveFormState()" placeholder="勾選上方任一策略方框後，此處將自動帶出具體作法範本，您可直接修改細節..."></textarea>
+              </td>
+            </tr>
+
+            <!-- 策略區塊 2：前事控制策略 -->
+            <tr>
+              <th class="doc-label" rowspan="2">前事控制<br />策略</th>
+              <td colspan="2" id="options-antecedent"></td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs sm:text-sm font-medium text-slate-600">（請依據勾選項目具體描述作法）</span>
+                  <button type="button" onclick="syncAllCheckedInCategory('antecedent')" class="no-print text-xs text-blue-600 hover:underline">↻ 重新帶入已勾選範本</button>
+                </div>
+                <textarea id="text-antecedent" class="auto-textarea" rows="3" oninput="autoResize(this); saveFormState()" placeholder="勾選上方任一策略方框後，此處將自動帶出具體作法範本..."></textarea>
+              </td>
+            </tr>
+
+            <!-- 策略區塊 3：行為教導策略 -->
+            <tr>
+              <th class="doc-label" rowspan="2">行為教導<br />策略</th>
+              <td colspan="2" id="options-teaching"></td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs sm:text-sm font-medium text-slate-600">（請依據勾選項目具體描述作法）</span>
+                  <button type="button" onclick="syncAllCheckedInCategory('teaching')" class="no-print text-xs text-blue-600 hover:underline">↻ 重新帶入已勾選範本</button>
+                </div>
+                <textarea id="text-teaching" class="auto-textarea" rows="3" oninput="autoResize(this); saveFormState()" placeholder="勾選上方任一策略方框後，此處將自動帶出具體作法範本..."></textarea>
+              </td>
+            </tr>
+
+            <!-- 策略區塊 4 & 5：後果處理策略 -->
+            <tr>
+              <th class="doc-label" rowspan="4">後果處理<br />策略</th>
+              <th class="doc-label w-20 sm:w-24" rowspan="2">增加<br />適當<br />行為</th>
+              <td id="options-consequence-inc"></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs sm:text-sm font-medium text-slate-600">（請依據勾選項目具體描述作法）</span>
+                  <button type="button" onclick="syncAllCheckedInCategory('consequence-inc')" class="no-print text-xs text-blue-600 hover:underline">↻ 重新帶入已勾選範本</button>
+                </div>
+                <textarea id="text-consequence-inc" class="auto-textarea" rows="3" oninput="autoResize(this); saveFormState()" placeholder="勾選上方任一策略方框後，此處將自動帶出具體作法範本..."></textarea>
+              </td>
+            </tr>
+            <tr>
+              <th class="doc-label" rowspan="2">減少<br />不當<br />行為</th>
+              <td id="options-consequence-dec"></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs sm:text-sm font-medium text-slate-600">（請依據勾選項目具體描述作法）</span>
+                  <button type="button" onclick="syncAllCheckedInCategory('consequence-dec')" class="no-print text-xs text-blue-600 hover:underline">↻ 重新帶入已勾選範本</button>
+                </div>
+                <textarea id="text-consequence-dec" class="auto-textarea" rows="3" oninput="autoResize(this); saveFormState()" placeholder="勾選上方任一策略方框後，此處將自動帶出具體作法範本..."></textarea>
+              </td>
+            </tr>
+
+            <!-- 策略區塊 6：其他個體背景因素介入策略 -->
+            <tr>
+              <th class="doc-label">其他個體<br />背景因素<br />介入策略</th>
+              <td colspan="2">
+                <div class="no-print flex flex-wrap gap-1.5 mb-2">
+                  <span class="text-xs text-slate-500 self-center">快速插入常用句：</span>
+                  <button type="button" onclick="appendQuickText('text-other-bg', '【親師每日聯繫】建立親師聯絡簿與接送簡短回饋機制，掌握幼兒前晚睡眠、服藥及家庭情緒變化。')" class="text-xs px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 border border-slate-300">+ 親師每日聯繫</button>
+                  <button type="button" onclick="appendQuickText('text-other-bg', '【生理需求檢核】活動前確認幼兒飲水、如廁及體力狀態，避免因生理不適引發情緒爆發。')" class="text-xs px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 border border-slate-300">+ 生理需求檢核</button>
+                </div>
+                <textarea id="text-other-bg" class="auto-textarea" rows="2" oninput="autoResize(this); saveFormState()" placeholder="如：生理健康照護、用藥觀察、親師教養一致性溝通或家庭支持轉介..."></textarea>
+              </td>
+            </tr>
+
+            <!-- 幼兒園提供之行政支援 -->
+            <tr>
+              <th class="doc-label" colspan="2">幼兒園提供<br />之<br />行政支援</th>
+              <td colspan="2">
+                <div class="no-print flex flex-wrap gap-1.5 mb-2">
+                  <span class="text-xs text-slate-500 self-center">快速插入常用行政支援：</span>
+                  <button type="button" onclick="appendQuickText('admin-support', '1. 申請學前特教巡迴輔導教師定期入班觀察與諮詢。')" class="text-xs px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 border border-slate-300">+ 特教巡迴輔導</button>
+                  <button type="button" onclick="appendQuickText('admin-support', '2. 安排助理員或行政人力於高風險時段（如轉銜、戶外活動）入班協同支持。')" class="text-xs px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 border border-slate-300">+ 助理員/人力協同</button>
+                  <button type="button" onclick="appendQuickText('admin-support', '3. 召開個案會議（園長、導師、巡輔教師、家長）定期檢核介入成效並調整策略。')" class="text-xs px-2 py-0.5 rounded bg-slate-100 hover:bg-blue-100 text-slate-700 border border-slate-300">+ 召開個案會議</button>
+                </div>
+                <textarea id="admin-support" class="auto-textarea" rows="2" oninput="autoResize(this); saveFormState()" placeholder="請填寫園方提供之人手調度、教具購置、巡迴輔導或相關專業團隊資源申請..."></textarea>
+              </td>
+            </tr>
+
+            <!-- 幼兒園進行介入之參與人員 -->
+            <tr>
+              <th class="doc-label" colspan="2">幼兒園進行<br />介入<br />之參與人員</th>
+              <td colspan="2">
+                <input type="text" id="participants" class="inline-input w-full" oninput="saveFormState()" placeholder="如：班級導師、教保員、園長/主任、學前特教巡迴輔導教師、特教助理員、幼兒家長" />
+              </td>
+            </tr>
+
+            <!-- 幼兒園進行介入之執行時間 -->
+            <tr>
+              <th class="doc-label" colspan="2">幼兒園進行<br />介入<br />之執行時間</th>
+              <td colspan="2">
+                <input type="text" id="exec-time" class="inline-input w-full" oninput="saveFormState()" placeholder="如：115 年 3 月 1 日至 115 年 6 月 30 日（每日在園作息時段執行，每兩週檢核一次）" />
+              </td>
+            </tr>
+
+            <!-- 幼兒園進行介入之效果及追蹤 -->
+            <tr>
+              <th class="doc-label" colspan="2">幼兒園進行<br />介入<br />之效果及追<br />蹤</th>
+              <td colspan="2" class="space-y-3">
+                <div>
+                  <p class="font-semibold text-slate-800 mb-1">（一）介入效果：</p>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pl-2">
+                    <label class="checkbox-item">
+                      <input type="checkbox" name="effect" value="明顯改善" onchange="saveFormState()" />
+                      <span>明顯改善</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" name="effect" value="無明顯改善" onchange="saveFormState()" />
+                      <span>無明顯改善</span>
+                    </label>
+                    <div class="flex items-center gap-1 flex-1 min-w-[200px]">
+                      <label class="checkbox-item shrink-0">
+                        <input type="checkbox" name="effect" value="其他" onchange="saveFormState()" />
+                        <span>其他：</span>
+                      </label>
+                      <input type="text" id="effect-other" class="inline-input w-full text-sm" oninput="saveFormState()" />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="font-semibold text-slate-800 mb-1">（二）介入追蹤及結果建議：</p>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pl-2">
+                    <label class="checkbox-item">
+                      <input type="checkbox" name="followup" value="結束介入，繼續追蹤" onchange="saveFormState()" />
+                      <span>結束介入，繼續追蹤</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" name="followup" value="持續進行介入" onchange="saveFormState()" />
+                      <span>持續進行介入</span>
+                    </label>
+                    <label class="checkbox-item">
+                      <input type="checkbox" name="followup" value="增加相關專業/資源介入" onchange="saveFormState()" />
+                      <span>增加相關專業/資源介入</span>
+                    </label>
+                    <div class="flex items-center gap-1 flex-1 min-w-[200px]">
+                      <label class="checkbox-item shrink-0">
+                        <input type="checkbox" name="followup" value="其他" onchange="saveFormState()" />
+                        <span>其他：</span>
+                      </label>
+                      <input type="text" id="followup-other" class="inline-input w-full text-sm" oninput="saveFormState()" />
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <!-- 確認清空對話框（不使用原生 confirm） -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-fade-in">
+      <h4 class="text-lg font-bold text-slate-900 mb-2">確定要清空所有填寫內容嗎？</h4>
+      <p class="text-sm text-slate-600 mb-5">此動作將會清除目前表單內所有的勾選項目與文字內容，且無法復原。</p>
+      <div class="flex justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition">
+          取消
+        </button>
+        <button type="button" onclick="confirmResetForm()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium transition">
+          確定清空
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 浮動通知 Toast -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * 完整策略與具體作法資料庫
+     * 完全對應圖片中「幼兒園進行介入之方法或策略」的所有勾選項目
+     */
+    const STRATEGY_DATA = {
+      eco: {
+        textareaId: 'text-eco',
+        containerId: 'options-eco',
+        items: [
+          {
+            label: '物理環境調整',
+            template: '【物理環境調整】調整教室光線、噪音與動線（如拉上窗簾減低強光、加裝防撞條、清空走道雜物以減少奔跑衝撞），並於視線可及處設立不受過度干擾的「冷靜角」。'
+          },
+          {
+            label: '調整作息',
+            template: '【調整作息】重新安排活動先後順序，將高專注度活動排在上午精神較佳時段；並在活動轉換前多預留 3～5 分鐘整理與緩衝時間。'
+          },
+          {
+            label: '視覺提示',
+            template: '【視覺提示】使用圖卡、照片、每日作息流程表、沙漏/視覺計時器或地面排隊標示取代冗長口頭催促，幫助幼兒看懂步驟與剩餘時間。'
+          },
+          {
+            label: '調整座位',
+            template: '【調整座位】依幼兒感官需求與注意力安排位置，安排在教師視線可及的前排或側邊、遠離門窗等易分心處，並與情緒穩定、能示範正向行為的同儕相鄰。'
+          },
+          {
+            label: '調整睡眠',
+            template: '【調整睡眠】與家長協調晚間就寢作息；午睡時安排安靜陪伴或獨立小角落以減少干擾，起床後給予 10 分鐘安靜清醒緩衝再進入團體活動。'
+          },
+          {
+            label: '教學結構化',
+            template: '【教學結構化】清楚交代「做什麼、做多少、如何知道完成、下一步是什麼」，將操作任務拆解為明確小步驟並提供完成品樣本與工作籃。'
+          },
+          {
+            label: '改變或調整教材教法',
+            template: '【改變或調整教材教法】依幼兒能力與興趣調整呈現方式，將純聽講改為動手操作、放大圖卡或簡化指令，採遊戲化與分段示範方式引導學習。'
+          },
+          {
+            label: '就醫評估',
+            template: '【就醫評估】蒐集幼兒在園行為觀察紀錄與發生頻率，與家長溫和討論並提供客觀資訊，建議尋求小兒心智科、復健科或聯評中心進行專業評估，並依醫囑配合園內支持。'
+          },
+          {
+            label: '調整班規',
+            template: '【調整班規】將抽象班規精簡為 3～5 條正向、具體、可執行的規則（如將「不要亂跑」改為「室內走路慢慢走」），搭配圖示與全班共同演練。'
+          },
+          {
+            label: '環境結構化',
+            template: '【環境結構化】透過矮櫃或地墊明確劃分學習區界線（如積木區、閱讀區），各玩具箱貼上照片或實物標籤，讓幼兒清楚物品歸屬與活動範圍。'
+          },
+          {
+            label: '調整作業（形式、時間、方式、難度、份量）',
+            template: '【調整作業（形式、時間、方式、難度、份量）】依幼兒能力個別化調整學習單或延伸活動（如：形式改為連連看/圈選取代書寫；時間分段完成；難度降低；份量減半或先完成 3 題即給予肯定）。'
+          },
+          {
+            label: '其他',
+            isOther: true,
+            template: '【其他生態環境改善】依幼兒個別感官與環境需求，調整教室空間配置或親師環境配合事項。'
+          }
+        ]
+      },
+      antecedent: {
+        textareaId: 'text-antecedent',
+        containerId: 'options-antecedent',
+        items: [
+          {
+            label: '先兆出現時提醒',
+            template: '【先兆出現時提醒】觀察到幼兒出現煩躁、握拳、坐立不安等情緒前兆時，立即靠近以溫和語氣提醒使用替代行為（如「你可以舉手說需要幫忙」或到冷靜角休息）。'
+          },
+          {
+            label: '重新指令',
+            template: '【重新指令】當幼兒未反應或分心時，先輕喚名字取得眼神接觸，將長句拆解為簡短、正向、單一步驟的指令（如「請把積木放進籃子裡」）。'
+          },
+          {
+            label: '提供更多協助',
+            template: '【提供更多協助】在困難任務初期提供身體輔助、動作示範或同儕小幫手陪伴，降低挫折感後再逐步褪除協助。'
+          },
+          {
+            label: '延長時間',
+            template: '【延長時間】給予幼兒較充裕的反應、操作與收拾時間（比一般同儕多 2～3 分鐘），避免因時間緊迫催促而引發情緒抗拒。'
+          },
+          {
+            label: '促進溝通、表達關切',
+            template: '【促進溝通、表達關切】蹲下身與幼兒平視，先同理並說出其感受（如「老師知道你還想玩，現在要收起來有點捨不得」），引導用口語或圖卡表達需求。'
+          },
+          {
+            label: '轉移注意',
+            template: '【轉移注意】在衝突或執著行為升高前，提供感興趣的教具、小任務（如請幼兒幫忙發點心、拿物品）或切換話題以轉移注意力。'
+          },
+          {
+            label: '預告',
+            template: '【預告】於活動結束或轉銜前 5 分鐘、2 分鐘，搭配視覺計時器與口頭明確預告接下來要進行的活動，讓幼兒有心理準備。'
+          },
+          {
+            label: '避免負向語言或刺激',
+            template: '【避免負向語言或刺激】避免當眾指責、威脅、高聲喝斥或貼標籤，改以中性、平靜、具體描述期待行為的方式溝通。'
+          },
+          {
+            label: '感覺刺激替代、削弱或改變',
+            template: '【感覺刺激替代、削弱或改變】提供安全的感覺替代物（如擠壓減壓球、觸覺刷、重物搬運任務），或使用抗噪耳罩減弱環境過強的聽覺刺激。'
+          },
+          {
+            label: '建立可取得刺激的預期',
+            template: '【建立可取得刺激的預期】使用「先完成……，就可以……」視覺圖卡，讓幼兒明確知道只要完成當前任務，就能獲得喜愛的活動或感官刺激。'
+          },
+          {
+            label: '主動提供正向互動及氛圍',
+            template: '【主動提供正向互動及氛圍】每日入園及課間主動給予微笑、擊掌與一對一正向陪伴（非僅在出問題時才關注），營造安全接納的班級氣氛。'
+          },
+          {
+            label: '其他',
+            isOther: true,
+            template: '【其他前事控制策略】針對特定觸發情境進行個別化事前預防調整。'
+          }
+        ]
+      },
+      teaching: {
+        textareaId: 'text-teaching',
+        containerId: 'options-teaching',
+        items: [
+          {
+            label: '教室行為訓練',
+            template: '【教室行為訓練】於日常作息中分段示範並演練教室常規（如舉手發言、排隊等待、輪流使用教具），答對立即給予具體回饋。'
+          },
+          {
+            label: '溝通訓練',
+            template: '【溝通訓練】教導功能性溝通技巧（FCT），訓練幼兒使用口語短句、手勢或溝通圖卡表達「我要休息」、「請幫我」、「換我玩」以取代哭鬧或推人。'
+          },
+          {
+            label: '放鬆訓練',
+            template: '【放鬆訓練】教導具體情緒降溫技巧（如聞花朵吹蠟燭深呼吸、數到 10、握緊拳頭再放鬆、抱抱玩偶），並於情緒平穩時反覆練習。'
+          },
+          {
+            label: '社會技巧訓練',
+            template: '【社會技巧訓練】透過情境模擬與小組遊戲，教導幼兒如何加入遊戲、邀請同儕、分享玩具及發生衝突時的和平解決步驟。'
+          },
+          {
+            label: '系統減敏訓練',
+            template: '【系統減敏訓練】針對幼兒害怕或抗拒的情境/刺激（如特定聲音、新環境），由低強度到高強度逐步暴露接觸，並搭配放鬆與正向獎勵。'
+          },
+          {
+            label: '社會理解教導',
+            template: '【社會理解教導】運用社交故事（Social Stories）、繪本或漫畫對話，協助幼兒理解他人表情、情緒感受及不同情境下合宜的行為期待。'
+          },
+          {
+            label: '生活技能訓練',
+            template: '【生活技能訓練】透過工作分析法逐步教導穿脫衣物、如廁、進食與收拾書包等自理技能，提升幼兒自我效能感並減少因不會做而逃避。'
+          },
+          {
+            label: '自我管理計畫',
+            template: '【自我管理計畫】引導幼兒使用自我檢核表（如微笑貼紙表）記錄自己是否做到目標行為（如安靜坐好 10 分鐘），培養自我覺察與自我控制能力。'
+          },
+          {
+            label: '專注力訓練',
+            template: '【專注力訓練】透過找不同、串珠、拼圖、聽覺指令遊戲等結構化活動，由短時間（3～5 分鐘）逐步延長持續專注時間。'
+          },
+          {
+            label: '訂立契約',
+            template: '【訂立契約】與幼兒共同討論並簽署圖文並茂的「行為小約定」，明訂應做到的好行為及達成後可獲得的獎勵，提升參與動機。'
+          },
+          {
+            label: '其他',
+            isOther: true,
+            template: '【其他行為教導策略】針對幼兒缺乏之關鍵替代技能進行個別化教學。'
+          }
+        ]
+      },
+      'consequence-inc': {
+        textareaId: 'text-consequence-inc',
+        containerId: 'options-consequence-inc',
+        items: [
+          {
+            label: '原級增強',
+            template: '【原級增強】當幼兒展現替代行為或配合指令時，立即給予喜愛的小點心、貼紙或感官小物，並同時搭配口頭讚美以建立連結。'
+          },
+          {
+            label: '活動增強',
+            template: '【活動增強】完成目標任務後，讓幼兒獲得喜愛的活動特權（如優先選擇學習區、擔任老師小幫手、自由操作喜愛教具 5 分鐘）。'
+          },
+          {
+            label: '代幣系統',
+            template: '【代幣系統】建立集點卡制度，每做到一次期待行為（如舉手說話、順利完成轉銜）即獲得 1 顆星星/印章，集滿 5 顆可兌換自選獎勵。'
+          },
+          {
+            label: '社會性增強',
+            template: '【社會性增強】於幼兒表現出正向行為的 3 秒內，立即給予具體描述的口頭讚美（如「你有舉手等老師叫你，好棒！」）、微笑、豎起大拇指或擊掌肯定。'
+          },
+          {
+            label: '自我增強',
+            template: '【自我增強】引導幼兒在完成目標後肯定自己（如對自己比讚、說「我做到了」並自己貼上獎勵貼紙），逐步內化成就感。'
+          },
+          {
+            label: '其他',
+            isOther: true,
+            template: '【其他增加適當行為策略】依幼兒個別增強物偏好調查結果提供正向回饋。'
+          }
+        ]
+      },
+      'consequence-dec': {
+        textareaId: 'text-consequence-dec',
+        containerId: 'options-consequence-dec',
+        items: [
+          {
+            label: '消弱',
+            template: '【消弱】當幼兒出現安全範圍內的尋求注意行為（如假哭、哼叫）時，全班師生保持冷靜、不給予眼神或口頭回應，待其安靜或使用正確方式表達時立即關注。'
+          },
+          {
+            label: '反應代價',
+            template: '【反應代價】事先明確告知規則，若出現違規行為（如刻意推擠同儕）則依約定收回 1 個代幣或減少 2 分鐘自由遊戲時間，過程保持態度平和不說教。'
+          },
+          {
+            label: '隔離',
+            template: '【隔離】當情緒激烈或有攻擊風險時，引導幼兒至教室內安全、無刺激的「冷靜區」暫停活動 2～3 分鐘（全程在教師視線內），待情緒平復後再重返團體。'
+          },
+          {
+            label: '回復原狀',
+            template: '【回復原狀】若幼兒因情緒丟擲物品或弄亂環境，待其冷靜後，由教師陪同引導將物品撿起、擦拭乾淨並恢復原狀，學習為行為負責。'
+          },
+          {
+            label: '過度矯正',
+            template: '【過度矯正】若出現不當行為（如亂丟玩具），除將掉落玩具放回原位外，進一步練習正確整理整個玩具籃並演練輕拿輕放 3 次。'
+          },
+          {
+            label: '其他',
+            isOther: true,
+            template: '【其他減少不當行為策略】依安全與倫理原則執行中性、一致的行為後果處理。'
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'ece_bip_form_v1';
+
+    /**
+     * 初始化渲染所有策略勾選框
+     */
+    function renderStrategyOptions() {
+      Object.entries(STRATEGY_DATA).forEach(([catKey, catData]) => {
+        const container = document.getElementById(catData.containerId);
+        if (!container) return;
+
+        const grid = document.createElement('div');
+        grid.className = 'flex flex-wrap gap-x-3 gap-y-1 items-center';
+
+        catData.items.forEach((item, idx) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = item.isOther ? 'inline-flex items-center gap-1' : 'inline-flex items-center';
+
+          const label = document.createElement('label');
+          label.className = 'checkbox-item';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.dataset.category = catKey;
+          checkbox.dataset.index = idx;
+          checkbox.id = `chk-${catKey}-${idx}`;
+          checkbox.addEventListener('change', (e) => handleStrategyToggle(catKey, idx, e.target.checked));
+
+          const span = document.createElement('span');
+          span.textContent = item.isOther ? '其他：' : item.label;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          wrapper.appendChild(label);
+
+          if (item.isOther) {
+            const otherInput = document.createElement('input');
+            otherInput.type = 'text';
+            otherInput.id = `other-input-${catKey}`;
+            otherInput.className = 'inline-input w-28 sm:w-36 text-sm';
+            otherInput.placeholder = '請說明';
+            otherInput.addEventListener('input', () => saveFormState());
+            wrapper.appendChild(otherInput);
+          }
+
+          grid.appendChild(wrapper);
+        });
+
+        container.appendChild(grid);
+      });
+    }
+
+    /**
+     * 核心互動邏輯：勾選或取消勾選策略方框時，自動新增或移除對應具體作法
+     */
+    function handleStrategyToggle(catKey, idx, isChecked) {
+      const catData = STRATEGY_DATA[catKey];
+      const item = catData.items[idx];
+      const textarea = document.getElementById(catData.textareaId);
+      const prefix = item.isOther ? '【其他' : `【${item.label}】`;
+      let currentText = textarea.value;
+
+      if (isChecked) {
+        // 若尚未包含該項目的前綴，則附加至文字框內
+        if (!currentText.includes(prefix)) {
+          const separator = currentText.trim().length > 0 ? '\n' : '';
+          textarea.value = currentText.trimEnd() + separator + item.template;
+          showToast(`已自動帶入「${item.label}」具體作法`);
+        }
+      } else {
+        // 取消勾選時，移除該段以【項目名稱】開頭的行
+        const lines = currentText.split('\n');
+        const filteredLines = lines.filter(line => !line.trim().startsWith(prefix));
+        textarea.value = filteredLines.join('\n').trim();
+        showToast(`已移除「${item.label}」作法`, 'neutral');
+      }
+
+      autoResize(textarea);
+      saveFormState();
+    }
+
+    /**
+     * 重新同步該類別所有已勾選的範本（不覆蓋已存在項目，僅補齊遺漏項）
+     */
+    function syncAllCheckedInCategory(catKey) {
+      const catData = STRATEGY_DATA[catKey];
+      const textarea = document.getElementById(catData.textareaId);
+      let addedCount = 0;
+
+      catData.items.forEach((item, idx) => {
+        const chk = document.getElementById(`chk-${catKey}-${idx}`);
+        if (chk && chk.checked) {
+          const prefix = item.isOther ? '【其他' : `【${item.label}】`;
+          if (!textarea.value.includes(prefix)) {
+            const separator = textarea.value.trim().length > 0 ? '\n' : '';
+            textarea.value = textarea.value.trimEnd() + separator + item.template;
+            addedCount++;
+          }
+        }
+      });
+
+      autoResize(textarea);
+      saveFormState();
+      if (addedCount > 0) {
+        showToast(`已補齊 ${addedCount} 項已勾選策略範本`);
+      } else {
+        showToast('所有已勾選項目皆已存在於說明欄中', 'neutral');
+      }
+    }
+
+    /**
+     * 快速插入常用文字到指定 textarea
+     */
+    function appendQuickText(textareaId, text) {
+      const textarea = document.getElementById(textareaId);
+      if (!textarea) return;
+      if (textarea.value.includes(text)) {
+        showToast('此段文字已存在於欄位中', 'neutral');
+        return;
+      }
+      const separator = textarea.value.trim().length > 0 ? '\n' : '';
+      textarea.value = textarea.value.trimEnd() + separator + text;
+      autoResize(textarea);
+      saveFormState();
+      showToast('已插入常用作法');
+    }
+
+    /**
+     * 頂部三項狀態互斥與鎖定控制
+     */
+    function handleTopStatusChange(type) {
+      const noneChk = document.getElementById('status-none');
+      const emoChk = document.getElementById('status-emotion');
+      const behChk = document.getElementById('status-behavior');
+      const overlay = document.getElementById('locked-overlay');
+
+      if (type === 'none' && noneChk.checked) {
+        emoChk.checked = false;
+        behChk.checked = false;
+        overlay.classList.remove('hidden');
+      } else {
+        if (emoChk.checked || behChk.checked) {
+          noneChk.checked = false;
+        }
+        if (!noneChk.checked) {
+          overlay.classList.add('hidden');
+        }
+      }
+      saveFormState();
+    }
+
+    function unlockForm() {
+      document.getElementById('status-none').checked = false;
+      document.getElementById('locked-overlay').classList.add('hidden');
+      saveFormState();
+    }
+
+    /**
+     * 自動調整 textarea 高度以完整顯示內容（列印時亦不會裁切）
+     */
+    function autoResize(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = Math.max(84, el.scrollHeight + 4) + 'px';
+    }
+
+    function resizeAllTextareas() {
+      document.querySelectorAll('.auto-textarea').forEach(autoResize);
+    }
+
+    /**
+     * 載入完整示範案例，方便教師參考實際填寫格式
+     */
+    function loadSampleCase() {
+      clearFormSilently();
+
+      document.getElementById('status-emotion').checked = true;
+      document.getElementById('status-behavior').checked = true;
+      handleTopStatusChange('behavior');
+
+      document.getElementById('sec1-desc').value =
+        '• 行為類別：活動轉換抗拒與情緒爆發（哭喊、推翻椅子）。\n' +
+        '• 前事情境 (A)：每日上午 10:15 自由學習區時間結束、教師口頭宣布收拾玩具準備進入團體討論時。\n' +
+        '• 標的行為 (B)：幼兒大聲尖叫、將手中積木掃落地面並推倒身旁椅子，每次持續約 5～10 分鐘，每週發生約 4～5 次。\n' +
+        '• 處理情形 (C) 與個案反應 (R)：教師上前口頭制止並要求立即撿起積木，幼兒哭喊聲量更大並蜷縮至桌下拒絕配合，需助理員一對一安撫約 10 分鐘後才逐漸平復。';
+
+      document.querySelector('input[name="duration"][value="一至三個月"]').checked = true;
+      document.getElementById('sec1-past-desc').value = '曾嘗試於轉換時由老師牽手協助收拾，並與家長聯繫了解在家中結束看電視或玩玩具時亦有類似情緒反應。';
+      document.getElementById('sec1-executor').value = '班級導師、教保員、家長';
+      document.getElementById('sec1-start-y').value = '115';
+      document.getElementById('sec1-start-m').value = '01';
+      document.getElementById('sec1-end-y').value = '115';
+      document.getElementById('sec1-end-m').value = '02';
+
+      document.getElementById('goal-target').value = '學習區轉換時大聲尖叫、丟擲物品及推倒椅子（由每週 4～5 次降至每週 1 次以下）。';
+      document.getElementById('goal-alt').value = '聽見預告鐘聲後，能使用「再玩 1 分鐘」圖卡表達需求，並於計時結束後將積木放回指定玩具箱（達 80% 成功率）。';
+
+      document.querySelector('input[name="function"][value="逃避要求"]').checked = true;
+      document.querySelector('input[name="function"][value="獲得注意/事物/活動"]').checked = true;
+
+      // 勾選示範策略並自動帶出作法
+      const sampleChecks = [
+        'chk-eco-0', // 物理環境調整
+        'chk-eco-2', // 視覺提示
+        'chk-eco-9', // 環境結構化
+        'chk-antecedent-0', // 先兆出現時提醒
+        'chk-antecedent-6', // 預告
+        'chk-teaching-1', // 溝通訓練
+        'chk-teaching-2', // 放鬆訓練
+        'chk-consequence-inc-2', // 代幣系統
+        'chk-consequence-inc-3', // 社會性增強
+        'chk-consequence-dec-2', // 隔離
+        'chk-consequence-dec-3'  // 回復原狀
+      ];
+
+      sampleChecks.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.checked = true;
+          handleStrategyToggle(el.dataset.category, Number(el.dataset.index), true);
+        }
+      });
+
+      document.getElementById('text-other-bg').value = '【親師每日聯繫】建立親師聯絡簿與接送簡短回饋機制，掌握幼兒前晚睡眠與在家轉換練習情形。';
+      document.getElementById('admin-support').value = '1. 申請學前特教巡迴輔導教師定期入班觀察與諮詢。\n2. 安排助理員於上午 10:10 轉銜時段入班協同支持。';
+      document.getElementById('participants').value = '班級導師、教保員、學前特教巡迴輔導教師、特教助理員、幼兒家長';
+      document.getElementById('exec-time').value = '115 年 3 月 1 日至 115 年 6 月 30 日（每日轉銜時段執行，每兩週檢核紀錄）';
+      document.querySelector('input[name="effect"][value="明顯改善"]').checked = true;
+      document.querySelector('input[name="followup"][value="持續進行介入"]').checked = true;
+
+      resizeAllTextareas();
+      saveFormState();
+      showToast('已載入完整填寫範例，您可直接修改或清空重填');
+    }
+
+    /**
+     * 一鍵複製整份表單結構化文字（方便貼到 Word 或系統）
+     */
+    function copyAllContent() {
+      const getCheckedValues = (name) =>
+        Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value).join('、') || '（未勾選）';
+
+      const getCatChecked = (catKey) => {
+        const catData = STRATEGY_DATA[catKey];
+        return catData.items
+          .filter((_, idx) => document.getElementById(`chk-${catKey}-${idx}`)?.checked)
+          .map(item => item.label)
+          .join('、') || '（未勾選）';
+      };
+
+      const lines = [
+        '【肆、具情緒與行為問題幼兒所需之行為功能介入方案及行政支援】',
+        `狀態勾選：${[
+          document.getElementById('status-none').checked ? '☑ 幼兒無情緒及行為問題' : '',
+          document.getElementById('status-emotion').checked ? '☑ 幼兒有情緒問題' : '',
+          document.getElementById('status-behavior').checked ? '☑ 幼兒有行為問題' : ''
+        ].filter(Boolean).join('  ') || '（未勾選）'}`,
+        '',
+        '一、幼兒情緒及行為問題描述',
+        `1. 情緒/行為特徵描述：\n${document.getElementById('sec1-desc').value || '（未填寫）'}`,
+        `2. 持續時間：${getCheckedValues('duration')}`,
+        `3. 過去介入情形：${document.getElementById('sec1-past-desc').value || '（未填寫）'}（執行者：${document.getElementById('sec1-executor').value || '—'}；時間：${document.getElementById('sec1-start-y').value || '__'}年${document.getElementById('sec1-start-m').value || '__'}月至${document.getElementById('sec1-end-y').value || '__'}年${document.getElementById('sec1-end-m').value || '__'}月）`,
+        '',
+        '二、行為介入評估、策略及行政支援',
+        `1. 介入目標：`,
+        `   - 標的行為：${document.getElementById('goal-target').value || '（未填寫）'}`,
+        `   - 替代行為：${document.getElementById('goal-alt').value || '（未填寫）'}`,
+        `2. 幼兒情緒/行為功能判斷：${getCheckedValues('function')}`,
+        `3. 幼兒園進行介入之方法或策略：`,
+        `   (1) 生態環境改善策略【勾選：${getCatChecked('eco')}】\n${document.getElementById('text-eco').value || '（未填寫）'}`,
+        `   (2) 前事控制策略【勾選：${getCatChecked('antecedent')}】\n${document.getElementById('text-antecedent').value || '（未填寫）'}`,
+        `   (3) 行為教導策略【勾選：${getCatChecked('teaching')}】\n${document.getElementById('text-teaching').value || '（未填寫）'}`,
+        `   (4) 後果處理策略—增加適當行為【勾選：${getCatChecked('consequence-inc')}】\n${document.getElementById('text-consequence-inc').value || '（未填寫）'}`,
+        `   (5) 後果處理策略—減少不當行為【勾選：${getCatChecked('consequence-dec')}】\n${document.getElementById('text-consequence-dec').value || '（未填寫）'}`,
+        `   (6) 其他個體背景因素介入策略：\n${document.getElementById('text-other-bg').value || '（未填寫）'}`,
+        `4. 幼兒園提供之行政支援：\n${document.getElementById('admin-support').value || '（未填寫）'}`,
+        `5. 參與人員：${document.getElementById('participants').value || '（未填寫）'}`,
+        `6. 執行時間：${document.getElementById('exec-time').value || '（未填寫）'}`,
+        `7. 介入效果及追蹤：`,
+        `   (一) 介入效果：${getCheckedValues('effect')}`,
+        `   (二) 介入追蹤及結果建議：${getCheckedValues('followup')}`
+      ];
+
+      const fullText = lines.join('\n');
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = fullText;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製整份表單文字到剪貼簿！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取複製', 'error');
+      }
+      document.body.removeChild(tempTextarea);
+    }
+
+    /**
+     * LocalStorage 自動儲存與還原
+     */
+    function saveFormState() {
+      const state = {
+        checkboxes: {},
+        values: {}
+      };
+      document.querySelectorAll('input[type="checkbox"]').forEach((chk, idx) => {
+        const key = chk.id || `${chk.name}-${chk.value}-${idx}`;
+        state.checkboxes[key] = chk.checked;
+      });
+      document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+        if (el.id) state.values[el.id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) {
+          statusEl.textContent = '✓ 已自動儲存 (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ')';
+        }
+      } catch (e) {
+        // 忽略無痕模式儲存限制
+      }
+    }
+
+    function restoreFormState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+
+        document.querySelectorAll('input[type="checkbox"]').forEach((chk, idx) => {
+          const key = chk.id || `${chk.name}-${chk.value}-${idx}`;
+          if (state.checkboxes && typeof state.checkboxes[key] === 'boolean') {
+            chk.checked = state.checkboxes[key];
+          }
+        });
+
+        Object.entries(state.values || {}).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = val;
+        });
+
+        if (document.getElementById('status-none').checked) {
+          document.getElementById('locked-overlay').classList.remove('hidden');
+        }
+        resizeAllTextareas();
+      } catch (e) {
+        // 忽略損壞快取
+      }
+    }
+
+    /**
+     * 清空重填 Modal 控制
+     */
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function clearFormSilently() {
+      document.querySelectorAll('input[type="checkbox"]').forEach(chk => (chk.checked = false));
+      document.querySelectorAll('input[type="text"], textarea').forEach(el => (el.value = ''));
+      document.getElementById('locked-overlay').classList.add('hidden');
+      resizeAllTextareas();
+    }
+
+    function confirmResetForm() {
+      clearFormSilently();
+      localStorage.removeItem(STORAGE_KEY);
+      closeResetModal();
+      showToast('表單已全部清空');
+    }
+
+    /**
+     * 底部提示 Toast
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'neutral' ? 'bg-slate-800' : type === 'error' ? 'bg-rose-600' : 'bg-blue-600';
+      toast.className = `${bgClass} text-white text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-lg animate-fade-in flex items-center gap-2`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2400);
+    }
+
+    // 頁面載入完成初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStrategyOptions();
+      restoreFormState();
+    });
+  </script>
+</body>
+</html>
